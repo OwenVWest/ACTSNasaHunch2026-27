@@ -70,13 +70,6 @@
 			text-transform: uppercase;
 		}
 
-		.brand-logo {
-			width: 2.25rem;
-			height: 2.25rem;
-			border-radius: 5%;
-			object-fit: contain;
-		}
-
 		.brand-mark {
 			display: grid;
 			width: 2rem;
@@ -508,7 +501,7 @@
 			height: 5rem;
 			margin-left: auto;
 			border: 1px solid var(--line);
-			border-radius: 5%;
+			border-radius: 1rem;
 			background: white;
 			object-fit: contain;
 		}
@@ -529,14 +522,6 @@
 
 		.footer-inner p {
 			margin: 0;
-		}
-
-		.footer-logo {
-			display: block;
-			width: 3.5rem;
-			height: 3.5rem;
-			border-radius: 5%;
-			object-fit: contain;
 		}
 
 		:focus-visible {
@@ -560,6 +545,7 @@
 			.nav-links a {
 				padding: 0.5rem 0.7rem;
 				font-size: 0.82rem;
+				min-height: 2.75rem;
 			}
 
 			.overview-grid {
@@ -574,6 +560,15 @@
 			.team-grid {
 				grid-template-columns: 1fr;
 			}
+
+			.closing-card {
+				align-items: flex-start;
+				flex-direction: column;
+			}
+
+			.closing-card .button {
+				align-self: flex-start;
+			}
 		}
 
 		@media (max-width: 520px) {
@@ -584,8 +579,18 @@
 			}
 
 			.hero {
-				min-height: 29rem;
+				min-height: clamp(23rem, 75vh, 29rem);
 				margin-top: 0.75rem;
+			}
+
+			.hero-content,
+			.section-heading,
+			.closing-card > div {
+				min-width: 0;
+			}
+
+			.hero-copy {
+				max-width: 32ch;
 			}
 
 			.hero::before {
@@ -608,7 +613,6 @@
 				min-height: auto;
 			}
 
-			.closing-card,
 			.footer-inner {
 				align-items: flex-start;
 				flex-direction: column;
